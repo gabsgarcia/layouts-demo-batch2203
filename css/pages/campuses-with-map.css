@@ -1,11 +1,24 @@
-/* TODO: Build layout for campuses page */
+/* =============================================
+   campuses-with-map.css — pasta: css/pages/
+   Layout da página de cards + mapa lado a lado
+
+   Duas responsabilidades:
+   1. CSS Grid → organiza os cards em grade
+   2. Flexbox  → coloca lista e mapa lado a lado
+   3. Sticky   → mantém o mapa fixo ao rolar
+   ============================================= */
+
+
+/* =============================================
+   1. CSS GRID — Grade de cards
+   (igual ao campuses.css, reutilizado aqui)
+   ============================================= */
 
 .cards {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   grid-gap: 16px;
 }
-
 
 @media(max-width: 992px) {
   .cards {
@@ -19,17 +32,36 @@
   }
 }
 
+
+/* =============================================
+   2. FLEXBOX — Lista + Mapa lado a lado
+   O pai vira flex container.
+   Os filhos (.cards e #map) ficam em linha.
+   ============================================= */
+
 .cards-container {
-  display: flex;
+  display: flex; /* Filhos ficam lado a lado (direção row por padrão) */
 }
 
 .cards-container .cards {
-  flex-grow: 1;
+  flex-grow: 1;  /* "Fico com todo o espaço que o mapa não usar" */
   padding: 16px;
 }
 
+
+/* =============================================
+   3. POSITION STICKY — Mapa que gruda na tela
+
+   sticky = "post-it" — gruda ao rolar, mas
+   respeita o espaço do pai (diferente de fixed,
+   que sai voando do layout).
+
+   ATENÇÃO: top: 0 é obrigatório.
+   Sem ele, o browser não sabe onde grudar.
+   ============================================= */
+
 .cards-container #map {
-  height: 100vh;
-  position: sticky;
-  top: 0;
+  height: 100vh;      /* Ocupa a altura inteira da janela */
+  position: sticky;   /* Gruda na tela ao rolar */
+  top: 0;             /* Gruda quando chegar a 0px do topo */
 }

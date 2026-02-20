@@ -13,9 +13,13 @@
       <img src="images/logo.png" alt="logo">
     </div>
 
-    <!-- Cards -->
+    <!-- .cards-container: o pai que vai receber o display: flex -->
+    <!-- Os filhos diretos são: .cards (lista) e #map (imagem) -->
     <div class="cards-container">
+
+      <!-- Lista de cards — vai crescer com flex-grow: 1 -->
       <div class="cards">
+
         <div class="card" style="background-image: url(http://kitt.lewagon.com/placeholder/cities/rio)">
           Rio
         </div>
@@ -95,10 +99,12 @@
         <div class="card" style="background-image: url(http://kitt.lewagon.com/placeholder/cities/lyon)">
           Lyon
         </div>
+
       </div>
 
-      <!-- Map-->
-      <img id="map" src="https://github.com/lewagon/fullstack-images/blob/master/frontend/map-static.png?raw=true" >
+      <!-- Mapa — vai ficar fixo na tela com position: sticky -->
+      <img id="map" src="https://github.com/lewagon/fullstack-images/blob/master/frontend/map-static.png?raw=true">
+
     </div>
   </body>
 </html>
